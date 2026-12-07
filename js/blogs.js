@@ -136,7 +136,7 @@
     const title = esc(plainText(blog.title));
 
     card.innerHTML = `
-      <a href="blog-details.html?slug=${encodeURIComponent(blog.slug)}" class="blog-card__image-wrap">
+      <a href="/blogs/${encodeURIComponent(blog.slug)}.html" class="blog-card__image-wrap">
         ${
           coverUrl
             ? `<img src="${esc(coverUrl)}" alt="${title}" class="blog-card__image" loading="lazy" onerror="this.parentElement.style.display='none'">`
@@ -153,7 +153,7 @@
         <p class="blog-card__desc">${esc(plainText(blog.description))}</p>
         <div class="blog-card__footer">
           <span class="blog-card__author">${author}</span>
-          <a href="blog-details.html?slug=${encodeURIComponent(blog.slug)}" class="blog-card__readmore">
+          <a href="/blogs/${encodeURIComponent(blog.slug)}.html" class="blog-card__readmore">
             Read More
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </a>
@@ -232,6 +232,8 @@
     const notFound = document.getElementById("blog-not-found");
     const skeleton = document.getElementById("blog-detail-skeleton");
     if (!container) return;
+    // Pages under /blogs/ are generated with the article already in the HTML (scripts/generate-blog-pages.mjs).
+    if (container.dataset.prerendered) return;
 
     const params = new URLSearchParams(window.location.search);
     const slug = params.get("slug");
@@ -244,6 +246,21 @@
 
     const blogs = await fetchBlogs();
     const blog = blogs.find((b) => b.slug === slug);
+
+    // Old ?slug= links: send visitors (and crawlers that run JS) to the real post page when it exists.
+    if (blog) {
+      const target = `/blogs/${encodeURIComponent(blog.slug)}.html`;
+      try {
+        const head = await fetch(target, { method: "HEAD" });
+        const isHtml = (head.headers.get("content-type") || "").includes("text/html");
+        if (head.ok && isHtml) {
+          window.location.replace(target);
+          return;
+        }
+      } catch (e) {
+        /* fall through and render in place */
+      }
+    }
 
     if (skeleton) skeleton.style.display = "none";
 

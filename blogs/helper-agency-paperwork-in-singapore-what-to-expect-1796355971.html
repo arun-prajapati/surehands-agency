@@ -1,0 +1,768 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base href="/" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Helper agency paperwork in Singapore: what a licensed agency walks you through, from MOM applications to onboarding. SureHands, EA 26C3573." />
+    <title>Helper agency paperwork in Singapore: what to expect · SureHands Agency</title>
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/images/icon-192.png" />
+    <link rel="apple-touch-icon" href="/images/apple-touch-icon.png" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500&family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              ink: "#1B2230",
+              slate: "#4D5668",
+              mist: "#8B95A8",
+              line: "#E4E8EF",
+              paper: "#FCFBF8",
+              cream: "#F5F1EA",
+              soft: "#DCE8F3",
+              deep: "#1D3461",
+              sky: "#7AA8D6",
+              warm: "#C9A66B",
+            },
+            fontFamily: {
+              display: ["Fraunces", "serif"],
+              sans: ["Inter", "system-ui", "sans-serif"],
+            },
+          },
+        },
+      };
+    </script>
+
+    <link rel="stylesheet" href="styles/blocknote.css" />
+
+    <style>
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        font-family: "Inter", system-ui, sans-serif;
+        background: #fcfbf8;
+        color: #1b2230;
+        -webkit-font-smoothing: antialiased;
+        overflow-x: hidden;
+      }
+
+      .reveal {
+        opacity: 0;
+        transform: translateY(24px);
+        transition:
+          opacity 0.9s cubic-bezier(0.2, 0.7, 0.2, 1),
+          transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+      }
+      .reveal.in {
+        opacity: 1;
+        transform: none;
+      }
+
+      .ulink {
+        position: relative;
+      }
+      .ulink::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: -3px;
+        height: 1px;
+        background: currentColor;
+        transform-origin: right;
+        transform: scaleX(0);
+        transition: transform 0.4s ease;
+      }
+      .ulink:hover::after {
+        transform-origin: left;
+        transform: scaleX(1);
+      }
+
+      .btn-wa {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 15px 28px;
+        border-radius: 999px;
+        background: #25d366;
+        color: #fff;
+        font-weight: 600;
+        font-size: 15px;
+        text-decoration: none;
+        box-shadow: 0 12px 28px -12px rgba(37, 211, 102, 0.55);
+        transition:
+          transform 0.25s ease,
+          box-shadow 0.25s ease,
+          background 0.25s ease;
+      }
+      .btn-wa:hover {
+        transform: translateY(-2px);
+        background: #1fb855;
+        box-shadow: 0 18px 36px -14px rgba(37, 211, 102, 0.6);
+      }
+      .btn-enquiry {
+        background: #1d3461;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 10px 20px;
+        border: 1px solid #1d3461;
+        border-radius: 999px;
+        color: #1d3461;
+        font-weight: 600;
+        transition:
+          transform 0.25s ease,
+          background 0.25s ease,
+          color 0.25s ease;
+      }
+      .btn-enquiry:hover {
+        transform: translateY(-2px);
+        background: #1d3461;
+        color: #fff;
+      }
+
+      /* Nav */
+      #nav {
+        position: fixed;
+        inset-x: 0;
+        top: 0;
+        z-index: 40;
+        transition: all 0.5s;
+      }
+      #nav.scrolled {
+        background: rgba(252, 251, 248, 0.9);
+        backdrop-filter: saturate(180%) blur(16px);
+        border-bottom: 1px solid #e4e8ef;
+      }
+
+      /* Blog Detail */
+      .blog-detail__back {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 14px;
+        font-weight: 500;
+        color: #4d5668;
+        text-decoration: none;
+        margin-bottom: 24px;
+        transition:
+          color 0.2s ease,
+          gap 0.25s ease;
+      }
+      .blog-detail__back:hover {
+        color: #1d3461;
+        gap: 12px;
+      }
+      .blog-detail__meta {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        font-size: 14px;
+        color: #8b95a8;
+        margin-bottom: 16px;
+        flex-wrap: wrap;
+      }
+      .blog-detail__meta-dot {
+        width: 3px;
+        height: 3px;
+        border-radius: 50%;
+        background: #8b95a8;
+      }
+      .blog-detail__title {
+        font-family: "Fraunces", serif;
+        font-weight: 300;
+        font-size: clamp(2rem, 5vw, 3.5rem);
+        line-height: 1.1;
+        color: #1b2230;
+        margin-bottom: 20px;
+      }
+      .blog-detail__tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 32px;
+      }
+      .blog-detail__tag {
+        padding: 5px 14px;
+        border-radius: 999px;
+        background: rgba(92, 143, 191, 0.08);
+        color: #1d3461;
+        font-size: 12px;
+        font-weight: 500;
+        border: 1px solid rgba(92, 143, 191, 0.18);
+      }
+      .blog-detail__cover {
+        border-radius: 24px;
+        overflow: hidden;
+        margin-bottom: 40px;
+        box-shadow: 0 20px 60px -20px rgba(29, 52, 97, 0.2);
+      }
+      .blog-detail__cover img {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+      .blog-detail__content {
+        max-width: 100%;
+        overflow-wrap: break-word;
+      }
+      .blog-detail__content .bn-editor {
+        padding: 0;
+      }
+
+      /* Skeleton */
+      .blog-detail-skeleton {
+        padding: 2rem 0;
+      }
+      .blog-detail-skeleton__line {
+        height: 14px;
+        border-radius: 7px;
+        background: linear-gradient(
+          90deg,
+          #e4e8ef 25%,
+          #f5f1ea 50%,
+          #e4e8ef 75%
+        );
+        background-size: 200% 100%;
+        animation: shimmer 1.5s infinite;
+        margin-bottom: 14px;
+      }
+      .blog-detail-skeleton__line--meta {
+        width: 35%;
+        height: 12px;
+      }
+      .blog-detail-skeleton__line--title {
+        width: 80%;
+        height: 32px;
+        margin-bottom: 24px;
+      }
+      .blog-detail-skeleton__line--image {
+        width: 100%;
+        height: 320px;
+        border-radius: 24px;
+        margin-bottom: 32px;
+      }
+      .blog-detail-skeleton__line--text {
+        width: 100%;
+      }
+      .blog-detail-skeleton__line--text:last-child {
+        width: 60%;
+      }
+      @keyframes shimmer {
+        0% {
+          background-position: 200% 0;
+        }
+        100% {
+          background-position: -200% 0;
+        }
+      }
+
+      /* Not found */
+      .blog-not-found {
+        text-align: center;
+        padding: 4rem 1rem;
+      }
+      .blog-not-found h2 {
+        font-family: "Fraunces", serif;
+        font-weight: 300;
+        font-size: 2rem;
+        margin-bottom: 1rem;
+      }
+      .blog-not-found p {
+        color: #4d5668;
+        margin-bottom: 1.5rem;
+      }
+
+      /* Footer */
+      footer {
+        background: #1b2230;
+        color: rgba(252, 251, 248, 0.75);
+        padding-top: 4rem;
+        padding-bottom: 2rem;
+      }
+      footer a {
+        color: rgba(252, 251, 248, 0.75);
+      }
+      footer a:hover {
+        color: #fff;
+      }
+      .footer-nav-label {
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.18em;
+        color: rgba(252, 251, 248, 0.4);
+        margin-bottom: 1rem;
+      }
+
+      /* WhatsApp pulse */
+      @keyframes pulse-ring {
+        0% {
+          box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.45);
+        }
+        70% {
+          box-shadow: 0 0 0 22px rgba(37, 211, 102, 0);
+        }
+        100% {
+          box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+        }
+      }
+      .wa-pulse {
+        animation: pulse-ring 2.4s cubic-bezier(0.66, 0, 0, 1) infinite;
+      }
+    </style>
+    <!-- Google tag (gtag.js) -->
+    <script
+      async
+      src="https://www.googletagmanager.com/gtag/js?id=G-L5RBHLRHN7"
+    ></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+      gtag("config", "G-L5RBHLRHN7");
+    </script>
+    <meta property="og:title" content="Helper agency paperwork in Singapore: what to expect · SureHands Agency" />
+    <meta property="og:description" content="Helper agency paperwork in Singapore: what a licensed agency walks you through, from MOM applications to onboarding. SureHands, EA 26C3573." />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="SureHands Agency" />
+    <meta property="og:locale" content="en_SG" />
+    <meta property="og:image" content="https://lemeowapis.meowadvancedintelligence.com/storage/images/blogs/covers/6b1237833dad2_1796355971.webp" />
+    <meta property="og:image:alt" content="Helper agency paperwork in Singapore: what to expect" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Helper agency paperwork in Singapore: what to expect · SureHands Agency" />
+    <meta name="twitter:description" content="Helper agency paperwork in Singapore: what a licensed agency walks you through, from MOM applications to onboarding. SureHands, EA 26C3573." />
+    <meta name="twitter:image" content="https://lemeowapis.meowadvancedintelligence.com/storage/images/blogs/covers/6b1237833dad2_1796355971.webp" />
+      <meta property="og:url" content="https://surehandagency.com/blogs/helper-agency-paperwork-in-singapore-what-to-expect-1796355971.html" />
+      <link rel="canonical" href="https://surehandagency.com/blogs/helper-agency-paperwork-in-singapore-what-to-expect-1796355971.html" />
+    <style>#blog-detail-skeleton{display:none}</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Helper agency paperwork in Singapore: what to expect","description":"Helper agency paperwork in Singapore: what a licensed agency walks you through, from MOM applications to onboarding. SureHands, EA 26C3573.","image":["https://lemeowapis.meowadvancedintelligence.com/storage/images/blogs/covers/6b1237833dad2_1796355971.webp"],"datePublished":"2026-12-04T03:46:11.000Z","dateModified":"2026-12-04T03:46:16.000Z","author":{"@type":"Organization","name":"SureHands Agency","url":"https://surehandagency.com/"},"publisher":{"@type":"Organization","name":"SureHands Agency","logo":{"@type":"ImageObject","url":"https://surehandagency.com/images/icon-192.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://surehandagency.com/blogs/helper-agency-paperwork-in-singapore-what-to-expect-1796355971.html"},"url":"https://surehandagency.com/blogs/helper-agency-paperwork-in-singapore-what-to-expect-1796355971.html"}</script>
+  </head>
+  <body>
+    <!-- ===== NAV ===== -->
+    <header
+      id="nav"
+      class="fixed inset-x-0 top-0 z-40 transition-all duration-500"
+    >
+      <div class="border-b border-line text-[11px] tracking-wide leading-snug text-slate text-center py-1.5">
+        <div class="max-w-7xl mx-auto px-5 md:px-10">SureHands Agency Pte. Ltd. · EA Licence No. 26C3573 · MOM-licensed employment agency</div>
+      </div>
+      <div
+        class="max-w-7xl mx-auto px-5 md:px-10 py-3 flex items-center justify-between"
+      >
+        <a href="index.html#top" class="flex items-center gap-3">
+          <img
+            src="images/logo.png"
+            alt="SureHands Agency"
+            class="h-12 w-auto"
+            onerror="
+              this.style.display = 'none';
+              this.nextElementSibling.style.display = 'flex';
+            "
+          />
+          <div class="hidden items-center gap-2">
+            <svg
+              width="38"
+              height="38"
+              viewBox="0 0 100 100"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M20 70 Q10 55 15 38 Q20 22 32 28 L45 58"
+                fill="#1D3461"
+              />
+              <path
+                d="M80 70 Q90 55 85 38 Q80 22 68 28 L55 58"
+                fill="#C9A66B"
+              />
+              <path
+                d="M50 18 L68 34 L68 52 L32 52 L32 34 Z"
+                fill="none"
+                stroke="white"
+                stroke-width="3"
+              />
+              <rect
+                x="45"
+                y="28"
+                width="10"
+                height="10"
+                fill="none"
+                stroke="white"
+                stroke-width="2"
+              />
+              <circle cx="42" cy="40" r="3" fill="white" />
+              <circle cx="50" cy="38" r="3.5" fill="white" />
+              <circle cx="58" cy="41" r="2.5" fill="white" />
+              <line
+                x1="42"
+                y1="43"
+                x2="42"
+                y2="51"
+                stroke="white"
+                stroke-width="2"
+              />
+              <line
+                x1="50"
+                y1="41.5"
+                x2="50"
+                y2="51"
+                stroke="white"
+                stroke-width="2"
+              />
+              <line
+                x1="58"
+                y1="43.5"
+                x2="58"
+                y2="51"
+                stroke="white"
+                stroke-width="2"
+              />
+            </svg>
+            <div class="leading-tight">
+              <div
+                style="font-family: &quot;Fraunces&quot;, serif"
+                class="text-xl text-ink tracking-tight"
+              >
+                SureHands
+                <span class="italic font-light text-deep">Agency</span>
+              </div>
+              <div class="text-[10px] tracking-[.18em] uppercase text-mist">
+                Caring Hands, Trusted Care
+              </div>
+            </div>
+          </div>
+        </a>
+        <nav class="hidden md:flex items-center gap-7 text-sm text-slate">
+          <a
+            href="index.html#about"
+            class="ulink hover:text-ink transition-colors"
+            >About</a
+          >
+          <a
+            href="index.html#services"
+            class="ulink hover:text-ink transition-colors"
+            >Services</a
+          >
+          <a
+            href="index.html#process"
+            class="ulink hover:text-ink transition-colors"
+            >Process</a
+          >
+          <a
+            href="index.html#faq"
+            class="ulink hover:text-ink transition-colors"
+            >FAQ</a
+          >
+          <a href="blog.html" class="ulink hover:text-ink transition-colors"
+            >Blog</a
+          >
+        </nav>
+        <div class="flex items-center gap-2">
+          <a href="index.html#contact" class="btn-enquiry text-sm"><span class="hidden sm:inline">Book a consultation</span><span class="sm:hidden">Consult</span></a>
+          <a
+            href="https://wa.me/6588071780?text=Hi%20SureHands%2C%20I%27d%20like%20to%20book%20a%20family%20consultation."
+            class="btn-wa !py-2.5 !px-5 !text-sm"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M19.05 4.91A10 10 0 0 0 4.9 19.06L4 23l4.07-1.06A10 10 0 1 0 19.05 4.91Zm-7.05 16a8 8 0 0 1-4.07-1.12l-.29-.17-2.4.63.64-2.34-.19-.3A8 8 0 1 1 12 20.91Zm4.4-5.96c-.24-.12-1.43-.71-1.65-.79-.22-.08-.38-.12-.55.12-.16.24-.63.79-.77.95-.14.16-.28.18-.52.06-.24-.12-1.02-.38-1.94-1.2-.72-.64-1.2-1.43-1.34-1.67-.14-.24-.02-.36.1-.48.1-.1.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.55-1.32-.75-1.81-.2-.48-.4-.41-.55-.42h-.47c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2 0 1.18.86 2.32.98 2.48.12.16 1.7 2.6 4.13 3.64.58.25 1.03.4 1.38.51.58.18 1.11.16 1.53.1.47-.07 1.43-.58 1.63-1.14.2-.56.2-1.04.14-1.14-.06-.1-.22-.16-.46-.28Z"
+              />
+            </svg>
+            WhatsApp Us
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- ===== BLOG DETAIL ===== -->
+    <section class="pt-28 md:pt-36 pb-24 md:pb-32">
+      <div class="max-w-3xl mx-auto px-5 md:px-10">
+        <div id="blog-detail-skeleton" class="blog-detail-skeleton">
+          <div
+            class="blog-detail-skeleton__line blog-detail-skeleton__line--meta"
+          ></div>
+          <div
+            class="blog-detail-skeleton__line blog-detail-skeleton__line--title"
+          ></div>
+          <div
+            class="blog-detail-skeleton__line blog-detail-skeleton__line--image"
+          ></div>
+          <div
+            class="blog-detail-skeleton__line blog-detail-skeleton__line--text"
+          ></div>
+          <div
+            class="blog-detail-skeleton__line blog-detail-skeleton__line--text"
+          ></div>
+          <div
+            class="blog-detail-skeleton__line blog-detail-skeleton__line--text"
+          ></div>
+          <div
+            class="blog-detail-skeleton__line blog-detail-skeleton__line--text"
+          ></div>
+        </div>
+
+        <div id="blog-not-found" class="blog-not-found hidden">
+          <h2>Article not found</h2>
+          <p>
+            The blog post you're looking for doesn't exist or may have been
+            moved.
+          </p>
+          <a href="blog.html" class="btn-wa">Browse all articles</a>
+        </div>
+
+        <article id="blog-detail-content" data-prerendered="1">
+      <a href="blog.html" class="blog-detail__back">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M13 6l-6 6 6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Back to all articles
+      </a>
+      <div class="blog-detail__meta">
+        <span>4 Dec 2026</span>
+        <span class="blog-detail__meta-dot"></span>
+        <span>By Meow Group</span>
+      </div>
+      <h1 class="blog-detail__title">Helper agency paperwork in Singapore: what to expect</h1>
+      
+      <div class="blog-detail__cover"><img src="https://lemeowapis.meowadvancedintelligence.com/storage/images/blogs/covers/6b1237833dad2_1796355971.webp" alt="Helper agency paperwork in Singapore: what to expect" /></div>
+      <div class="blog-detail__content bn-default-styles bn-root"><div class="bn-block-group" data-node-type="blockGroup"><div class="bn-block-outer" data-node-type="blockOuter" data-id="92d6bf53-d499-401f-a4a2-c6d433b3cead"><div class="bn-block" data-node-type="blockContainer" data-id="92d6bf53-d499-401f-a4a2-c6d433b3cead"><div class="bn-block-content" data-content-type="heading" data-level="2"><h2 class="bn-inline-content"><strong><span data-style-type="textColor" data-value="rgb(79, 129, 189)" data-editable=""><span data-style-type="backgroundColor" data-value="transparent" data-editable="">Helper agency paperwork in Singapore: what to expect</span></span></strong></h2></div></div></div><div class="bn-block-outer" data-node-type="blockOuter" data-id="f03e3e65-5e03-4a0a-8226-215847fe410b"><div class="bn-block" data-node-type="blockContainer" data-id="f03e3e65-5e03-4a0a-8226-215847fe410b"><div class="bn-block-content" data-content-type="paragraph"><p class="bn-inline-content"><span data-style-type="textColor" data-value="rgb(0, 0, 0)" data-editable=""><span data-style-type="backgroundColor" data-value="transparent" data-editable="">Once the festive weeks are over, many Singapore households sit down to plan the year at home: who needs support, for which part of the week, and what has to be settled first. The paperwork is often the part families worry about most, because the steps are detailed and the forms are unfamiliar. Helper agency paperwork in Singapore does not have to be a solo project. This guide explains what a licensed agency should walk you through, and how SureHands Agency describes its own process. It is general information, not legal advice.</span></span></p></div></div></div><div class="bn-block-outer" data-node-type="blockOuter" data-id="bb51e2e0-89ac-420a-b7ca-5c1202e8441c"><div class="bn-block" data-node-type="blockContainer" data-id="bb51e2e0-89ac-420a-b7ca-5c1202e8441c"><div class="bn-block-content" data-content-type="heading" data-level="3"><h3 class="bn-inline-content"><strong><span data-style-type="textColor" data-value="rgb(79, 129, 189)" data-editable=""><span data-style-type="backgroundColor" data-value="transparent" data-editable="">Why paperwork matters</span></span></strong></h3></div></div></div><div class="bn-block-outer" data-node-type="blockOuter" data-id="06e1288b-5d6b-423c-ba06-f2a8fbd0297d"><div class="bn-block" data-node-type="blockContainer" data-id="06e1288b-5d6b-423c-ba06-f2a8fbd0297d"><div class="bn-block-content" data-content-type="paragraph"><p class="bn-inline-content"><span data-style-type="textColor" data-value="rgb(0, 0, 0)" data-editable=""><span data-style-type="backgroundColor" data-value="transparent" data-editable="">Administrative steps in Singapore exist to protect the household and the person who will work in it. Getting them right is part of looking after everyone involved. It is also the area where a family is most likely to feel lost, particularly if it is a first time.</span></span></p></div></div></div><div class="bn-block-outer" data-node-type="blockOuter" data-id="5d446045-0913-4934-a38d-6723eac55fe6"><div class="bn-block" data-node-type="blockContainer" data-id="5d446045-0913-4934-a38d-6723eac55fe6"><div class="bn-block-content" data-content-type="paragraph"><p class="bn-inline-content"><span data-style-type="textColor" data-value="rgb(0, 0, 0)" data-editable=""><span data-style-type="backgroundColor" data-value="transparent" data-editable="">An agency that handles this work every day should be able to explain the sequence in plain language, tell you what you need to prepare, and say who to speak to when a question comes up. If an agency cannot do that, that is useful information too.</span></span></p></div></div></div><div class="bn-block-outer" data-node-type="blockOuter" data-id="99a7509f-6f2a-4af7-a03e-99d9b8f4d68e"><div class="bn-block" data-node-type="blockContainer" data-id="99a7509f-6f2a-4af7-a03e-99d9b8f4d68e"><div class="bn-block-content" data-content-type="heading" data-level="3"><h3 class="bn-inline-content"><strong><span data-style-type="textColor" data-value="rgb(79, 129, 189)" data-editable=""><span data-style-type="backgroundColor" data-value="transparent" data-editable="">Start with the licence</span></span></strong></h3></div></div></div><div class="bn-block-outer" data-node-type="blockOuter" data-id="8ec7079f-928d-43bd-a0fb-abbbfe2e6180"><div class="bn-block" data-node-type="blockContainer" data-id="8ec7079f-928d-43bd-a0fb-abbbfe2e6180"><div class="bn-block-content" data-content-type="paragraph"><p class="bn-inline-content"><span data-style-type="textColor" data-value="rgb(0, 0, 0)" data-editable=""><span data-style-type="backgroundColor" data-value="transparent" data-editable="">Employment agencies that place helpers in Singapore must be licensed by the Ministry of Manpower (MOM). SureHands Agency Pte. Ltd. is a licensed helper agency, EA Licence No. 26C3573. Whichever agency you speak to, ask for the legal name and licence number, and keep a note of both. It is the simplest way to know who is accountable for the paperwork.</span></span></p></div></div></div><div class="bn-block-outer" data-node-type="blockOuter" data-id="602989c8-3da1-4ac8-907a-23a68bbd53e4"><div class="bn-block" data-node-type="blockContainer" data-id="602989c8-3da1-4ac8-907a-23a68bbd53e4"><div class="bn-block-content" data-content-type="heading" data-level="3"><h3 class="bn-inline-content"><strong><span data-style-type="textColor" data-value="rgb(79, 129, 189)" data-editable=""><span data-style-type="backgroundColor" data-value="transparent" data-editable="">What helper agency paperwork usually involves</span></span></strong></h3></div></div></div><div class="bn-block-outer" data-node-type="blockOuter" data-id="f7a5684c-2d29-4fec-b9f6-eab446d1a577"><div class="bn-block" data-node-type="blockContainer" data-id="f7a5684c-2d29-4fec-b9f6-eab446d1a577"><div class="bn-block-content" data-content-type="paragraph"><p class="bn-inline-content"><span data-style-type="textColor" data-value="rgb(0, 0, 0)" data-editable=""><span data-style-type="backgroundColor" data-value="transparent" data-editable="">SureHands' website sets out five steps in its process, and the fourth is documentation and onboarding. According to the site, the team handles MOM applications, medical exams and insurance, and arranges airport pickup. It also briefs the family before arrival on first-week expectations, house rules and how to set a calm tone from the first day.</span></span></p></div></div></div><div class="bn-block-outer" data-node-type="blockOuter" data-id="d6bb6633-5b7c-41ef-a684-d775ce965cca"><div class="bn-block" data-node-type="blockContainer" data-id="d6bb6633-5b7c-41ef-a684-d775ce965cca"><div class="bn-block-content" data-content-type="paragraph"><p class="bn-inline-content"><span data-style-type="textColor" data-value="rgb(0, 0, 0)" data-editable=""><span data-style-type="backgroundColor" data-value="transparent" data-editable="">SureHands' own materials put it simply: "Paperwork, handled. We guide you through the forms and steps with MOM." The word that matters there is guide. You stay informed and involved, and the agency does the work of keeping the steps in order.</span></span></p></div></div></div><div class="bn-block-outer" data-node-type="blockOuter" data-id="3ee29693-f4d2-4082-a8a5-99a43af60f11"><div class="bn-block" data-node-type="blockContainer" data-id="3ee29693-f4d2-4082-a8a5-99a43af60f11"><div class="bn-block-content" data-content-type="heading" data-level="3"><h3 class="bn-inline-content"><strong><span data-style-type="textColor" data-value="rgb(79, 129, 189)" data-editable=""><span data-style-type="backgroundColor" data-value="transparent" data-editable="">Paperwork comes after matching, not before</span></span></strong></h3></div></div></div><div class="bn-block-outer" data-node-type="blockOuter" data-id="27b14b69-98be-4c86-8d34-2a50cf47ff05"><div class="bn-block" data-node-type="blockContainer" data-id="27b14b69-98be-4c86-8d34-2a50cf47ff05"><div class="bn-block-content" data-content-type="paragraph"><p class="bn-inline-content"><span data-style-type="textColor" data-value="rgb(0, 0, 0)" data-editable=""><span data-style-type="backgroundColor" data-value="transparent" data-editable="">Paperwork follows a good conversation, not the other way round. SureHands describes the earlier steps as understanding your household first: who lives at home, daily routines, special care needs and the kind of person who would fit naturally with your family. Matching support then focuses on a small shortlist rather than an overwhelming list.</span></span></p></div></div></div><div class="bn-block-outer" data-node-type="blockOuter" data-id="847b8071-c7ae-4a7d-ad1f-27f0864023b2"><div class="bn-block" data-node-type="blockContainer" data-id="847b8071-c7ae-4a7d-ad1f-27f0864023b2"><div class="bn-block-content" data-content-type="paragraph"><p class="bn-inline-content"><span data-style-type="textColor" data-value="rgb(0, 0, 0)" data-editable=""><span data-style-type="backgroundColor" data-value="transparent" data-editable="">That order is worth checking with any agency. If the forms come out before anyone has asked about your home, you may be being rushed. SureHands' website says it would rather you take your time, and rather tell you honestly when it does not yet have the right match.</span></span></p></div></div></div><div class="bn-block-outer" data-node-type="blockOuter" data-id="367e96f9-81bf-48f8-9e96-43a6b9d368b3"><div class="bn-block" data-node-type="blockContainer" data-id="367e96f9-81bf-48f8-9e96-43a6b9d368b3"><div class="bn-block-content" data-content-type="heading" data-level="3"><h3 class="bn-inline-content"><strong><span data-style-type="textColor" data-value="rgb(79, 129, 189)" data-editable=""><span data-style-type="backgroundColor" data-value="transparent" data-editable="">Questions worth asking about the paperwork</span></span></strong></h3></div></div></div><div class="bn-block-outer" data-node-type="blockOuter" data-id="6bee60f1-2cc5-42ad-8315-aef5b98d229c"><div class="bn-block" data-node-type="blockContainer" data-id="6bee60f1-2cc5-42ad-8315-aef5b98d229c"><div class="bn-block-content" data-content-type="paragraph"><p class="bn-inline-content"><span data-style-type="textColor" data-value="rgb(0, 0, 0)" data-editable=""><span data-style-type="backgroundColor" data-value="transparent" data-editable="">Before you agree to anything, it helps to ask:</span></span></p></div></div></div><div class="bn-block-outer" data-node-type="blockOuter" data-id="5eb6addb-5cf7-4923-8e67-2b1119e6ea30"><div class="bn-block" data-node-type="blockContainer" data-id="5eb6addb-5cf7-4923-8e67-2b1119e6ea30"><div class="bn-block-content" data-content-type="bulletListItem" data-background-color="transparent" data-text-color="rgb(0, 0, 0)"><p class="bn-inline-content"><span data-style-type="textColor" data-value="rgb(0, 0, 0)" data-editable=""><span data-style-type="backgroundColor" data-value="transparent" data-editable="">Which steps will the agency handle, and which will I need to do myself?</span></span></p></div></div></div><div class="bn-block-outer" data-node-type="blockOuter" data-id="814994ef-4b99-4a6b-8dcb-ba0c9e67c5ef"><div class="bn-block" data-node-type="blockContainer" data-id="814994ef-4b99-4a6b-8dcb-ba0c9e67c5ef"><div class="bn-block-content" data-content-type="bulletListItem" data-background-color="transparent" data-text-color="rgb(0, 0, 0)"><p class="bn-inline-content"><span data-style-type="textColor" data-value="rgb(0, 0, 0)" data-editable=""><span data-style-type="backgroundColor" data-value="transparent" data-editable="">What documents should I prepare, and by when?</span></span></p></div></div></div><div class="bn-block-outer" data-node-type="blockOuter" data-id="0ff8115f-ebf4-4233-b648-f253324497ac"><div class="bn-block" data-node-type="blockContainer" data-id="0ff8115f-ebf4-4233-b648-f253324497ac"><div class="bn-block-content" data-content-type="bulletListItem" data-background-color="transparent" data-text-color="rgb(0, 0, 0)"><p class="bn-inline-content"><span data-style-type="textColor" data-value="rgb(0, 0, 0)" data-editable=""><span data-style-type="backgroundColor" data-value="transparent" data-editable="">Who do I contact if a form is rejected or a step is delayed?</span></span></p></div></div></div><div class="bn-block-outer" data-node-type="blockOuter" data-id="b6337ae4-81ce-41f4-b8cc-b9cd4f4e77d7"><div class="bn-block" data-node-type="blockContainer" data-id="b6337ae4-81ce-41f4-b8cc-b9cd4f4e77d7"><div class="bn-block-content" data-content-type="bulletListItem" data-background-color="transparent" data-text-color="rgb(0, 0, 0)"><p class="bn-inline-content"><span data-style-type="textColor" data-value="rgb(0, 0, 0)" data-editable=""><span data-style-type="backgroundColor" data-value="transparent" data-editable="">Will someone explain each step in plain language as we go?</span></span></p></div></div></div><div class="bn-block-outer" data-node-type="blockOuter" data-id="0bb86065-ddc9-4e35-8719-a0b3af00695c"><div class="bn-block" data-node-type="blockContainer" data-id="0bb86065-ddc9-4e35-8719-a0b3af00695c"><div class="bn-block-content" data-content-type="bulletListItem" data-background-color="transparent" data-text-color="rgb(0, 0, 0)"><p class="bn-inline-content"><span data-style-type="textColor" data-value="rgb(0, 0, 0)" data-editable=""><span data-style-type="backgroundColor" data-value="transparent" data-editable="">What support continues after the first week?</span></span></p></div></div></div><div class="bn-block-outer" data-node-type="blockOuter" data-id="e4080c19-7ae3-44b9-9db0-a72a68b4356b"><div class="bn-block" data-node-type="blockContainer" data-id="e4080c19-7ae3-44b9-9db0-a72a68b4356b"><div class="bn-block-content" data-content-type="paragraph"><p class="bn-inline-content"><span data-style-type="textColor" data-value="rgb(0, 0, 0)" data-editable=""><span data-style-type="backgroundColor" data-value="transparent" data-editable="">You should not have to share more personal detail than you are comfortable with in a first conversation. A good agency will tell you why it needs each document.</span></span></p></div></div></div><div class="bn-block-outer" data-node-type="blockOuter" data-id="23a716c4-2e0a-46a7-80f6-503ecb903d37"><div class="bn-block" data-node-type="blockContainer" data-id="23a716c4-2e0a-46a7-80f6-503ecb903d37"><div class="bn-block-content" data-content-type="heading" data-level="3"><h3 class="bn-inline-content"><strong><span data-style-type="textColor" data-value="rgb(79, 129, 189)" data-editable=""><span data-style-type="backgroundColor" data-value="transparent" data-editable="">Care types and why they shape the paperwork</span></span></strong></h3></div></div></div><div class="bn-block-outer" data-node-type="blockOuter" data-id="319a23c3-3333-42d5-aeae-9d267a551293"><div class="bn-block" data-node-type="blockContainer" data-id="319a23c3-3333-42d5-aeae-9d267a551293"><div class="bn-block-content" data-content-type="paragraph"><p class="bn-inline-content"><span data-style-type="textColor" data-value="rgb(0, 0, 0)" data-editable=""><span data-style-type="backgroundColor" data-value="transparent" data-editable="">Households come to an agency for different reasons: childcare, eldercare or housekeeping, and often a mix. Each one changes the conversation about the daily routine and the kind of support the household needs. SureHands frames its work as matching support for selected services, so the more clearly you describe the care types you need, the easier the next steps are to plan.</span></span></p></div></div></div><div class="bn-block-outer" data-node-type="blockOuter" data-id="111a3fb9-a15d-4c4d-b334-bb0a8399f45c"><div class="bn-block" data-node-type="blockContainer" data-id="111a3fb9-a15d-4c4d-b334-bb0a8399f45c"><div class="bn-block-content" data-content-type="heading" data-level="3"><h3 class="bn-inline-content"><strong><span data-style-type="textColor" data-value="rgb(79, 129, 189)" data-editable=""><span data-style-type="backgroundColor" data-value="transparent" data-editable="">Frequently asked questions</span></span></strong></h3></div></div></div><div class="bn-block-outer" data-node-type="blockOuter" data-id="4a46e862-e579-4e68-8a08-c3e6da5d512c"><div class="bn-block" data-node-type="blockContainer" data-id="4a46e862-e579-4e68-8a08-c3e6da5d512c"><div class="bn-block-content" data-content-type="paragraph"><p class="bn-inline-content"><strong><span data-style-type="textColor" data-value="rgb(0, 0, 0)" data-editable=""><span data-style-type="backgroundColor" data-value="transparent" data-editable="">What does a helper agency do about paperwork in Singapore?</span></span></strong></p></div></div></div><div class="bn-block-outer" data-node-type="blockOuter" data-id="ab0254a6-e6ce-42ed-b3e4-8bc31de16c1f"><div class="bn-block" data-node-type="blockContainer" data-id="ab0254a6-e6ce-42ed-b3e4-8bc31de16c1f"><div class="bn-block-content" data-content-type="paragraph"><p class="bn-inline-content"><span data-style-type="textColor" data-value="rgb(0, 0, 0)" data-editable=""><span data-style-type="backgroundColor" data-value="transparent" data-editable="">A licensed agency should guide you through the required steps and forms. SureHands says its team handles MOM applications, medical exams and insurance, and briefs families before arrival.</span></span></p></div></div></div><div class="bn-block-outer" data-node-type="blockOuter" data-id="71bbadd1-ba92-4a5c-a41c-823f58bd38a8"><div class="bn-block" data-node-type="blockContainer" data-id="71bbadd1-ba92-4a5c-a41c-823f58bd38a8"><div class="bn-block-content" data-content-type="paragraph"><p class="bn-inline-content"><strong><span data-style-type="textColor" data-value="rgb(0, 0, 0)" data-editable=""><span data-style-type="backgroundColor" data-value="transparent" data-editable="">How do I know a helper agency is licensed in Singapore?</span></span></strong></p></div></div></div><div class="bn-block-outer" data-node-type="blockOuter" data-id="f7e6a01f-73ad-4c66-b4ed-4ea48f16d895"><div class="bn-block" data-node-type="blockContainer" data-id="f7e6a01f-73ad-4c66-b4ed-4ea48f16d895"><div class="bn-block-content" data-content-type="paragraph"><p class="bn-inline-content"><span data-style-type="textColor" data-value="rgb(0, 0, 0)" data-editable=""><span data-style-type="backgroundColor" data-value="transparent" data-editable="">Ask for its legal name and EA licence number. SureHands Agency Pte. Ltd. is EA Licence No. 26C3573.</span></span></p></div></div></div><div class="bn-block-outer" data-node-type="blockOuter" data-id="8046fc74-1112-4383-adeb-cd737ee1ae3a"><div class="bn-block" data-node-type="blockContainer" data-id="8046fc74-1112-4383-adeb-cd737ee1ae3a"><div class="bn-block-content" data-content-type="paragraph"><p class="bn-inline-content"><strong><span data-style-type="textColor" data-value="rgb(0, 0, 0)" data-editable=""><span data-style-type="backgroundColor" data-value="transparent" data-editable="">Do I need to understand every form before I start?</span></span></strong></p></div></div></div><div class="bn-block-outer" data-node-type="blockOuter" data-id="64201158-8129-4733-8b1c-76a52b39d88c"><div class="bn-block" data-node-type="blockContainer" data-id="64201158-8129-4733-8b1c-76a52b39d88c"><div class="bn-block-content" data-content-type="paragraph"><p class="bn-inline-content"><span data-style-type="textColor" data-value="rgb(0, 0, 0)" data-editable=""><span data-style-type="backgroundColor" data-value="transparent" data-editable="">No. You need an agency that will explain each step in plain language and tell you what to prepare. If something is unclear, ask for it again.</span></span></p></div></div></div><div class="bn-block-outer" data-node-type="blockOuter" data-id="3c733ac6-9bb6-4b63-b451-e79c50db49e7"><div class="bn-block" data-node-type="blockContainer" data-id="3c733ac6-9bb6-4b63-b451-e79c50db49e7"><div class="bn-block-content" data-content-type="paragraph"><p class="bn-inline-content"><strong><span data-style-type="textColor" data-value="rgb(0, 0, 0)" data-editable=""><span data-style-type="backgroundColor" data-value="transparent" data-editable="">Can I just ask a question first?</span></span></strong></p></div></div></div><div class="bn-block-outer" data-node-type="blockOuter" data-id="34eddc34-9d6d-4e9c-8842-17b5958dd0e4"><div class="bn-block" data-node-type="blockContainer" data-id="34eddc34-9d6d-4e9c-8842-17b5958dd0e4"><div class="bn-block-content" data-content-type="paragraph"><p class="bn-inline-content"><span data-style-type="textColor" data-value="rgb(0, 0, 0)" data-editable=""><span data-style-type="backgroundColor" data-value="transparent" data-editable="">Yes. A first conversation does not have to be a commitment. It is a chance to describe your household and hear how the process would work.</span></span></p></div></div></div><div class="bn-block-outer" data-node-type="blockOuter" data-id="8303d7c9-1c10-45e1-ae74-7be1999817eb"><div class="bn-block" data-node-type="blockContainer" data-id="8303d7c9-1c10-45e1-ae74-7be1999817eb"><div class="bn-block-content" data-content-type="paragraph"><p class="bn-inline-content"><strong><span data-style-type="textColor" data-value="rgb(0, 0, 0)" data-editable=""><span data-style-type="backgroundColor" data-value="transparent" data-editable="">CTA:</span></span></strong><span data-style-type="textColor" data-value="rgb(0, 0, 0)" data-editable=""><span data-style-type="backgroundColor" data-value="transparent" data-editable=""> Message SureHands Agency on WhatsApp at 8807 1780 to talk through your household and the steps ahead, or read about the process at </span></span><span data-style-type="textColor" data-value="rgb(0, 0, 0)" data-editable=""><span data-style-type="backgroundColor" data-value="transparent" data-editable=""><a href="https://surehandagency.com" target="_blank" rel="noopener noreferrer nofollow" classname="bn-inline-content-section" data-inline-content-type="link">surehandagency.com</a></span></span><span data-style-type="textColor" data-value="rgb(0, 0, 0)" data-editable=""><span data-style-type="backgroundColor" data-value="transparent" data-editable=""> (</span></span><span data-style-type="textColor" data-value="rgb(0, 0, 0)" data-editable=""><span data-style-type="backgroundColor" data-value="transparent" data-editable=""><a href="https://surehandagency.com/#process" target="_blank" rel="noopener noreferrer nofollow" classname="bn-inline-content-section" data-inline-content-type="link">https://surehandagency.com/#process</a></span></span><span data-style-type="textColor" data-value="rgb(0, 0, 0)" data-editable=""><span data-style-type="backgroundColor" data-value="transparent" data-editable="">). SureHands Agency Pte. Ltd., EA Licence No. 26C3573.</span></span></p></div></div></div><div class="bn-block-outer" data-node-type="blockOuter" data-id="4b8eb3d7-af7e-4304-aa28-a3aa96c7d84d"><div class="bn-block" data-node-type="blockContainer" data-id="4b8eb3d7-af7e-4304-aa28-a3aa96c7d84d"><div class="bn-block-content" data-content-type="paragraph"><p class="bn-inline-content"><span class="ProseMirror-trailingBreak" style="display: inline-block;"></span></p></div></div></div></div></div>
+    </article>
+      </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer
+      style="background: #1b2230; color: rgba(252, 251, 248, 0.75)"
+      class="pt-16 pb-8"
+    >
+      <div class="max-w-7xl mx-auto px-5 md:px-10">
+        <div class="grid md:grid-cols-12 gap-10">
+          <div class="md:col-span-5">
+            <img
+              src="images/logo.png"
+              alt="SureHands Agency"
+              class="h-14 w-auto mb-4"
+              onerror="
+                this.style.display = 'none';
+                this.nextElementSibling.style.display = 'block';
+              "
+            />
+            <div
+              style="display: none; font-family: &quot;Fraunces&quot;, serif"
+              class="text-2xl text-white mb-2"
+            >
+              SureHands
+              <span class="italic font-light" style="color: #7aa8d6"
+                >Agency</span
+              >
+            </div>
+            <p
+              class="text-sm leading-relaxed max-w-sm"
+              style="color: rgba(252, 251, 248, 0.5)"
+            >
+              Helping Singapore families plan the right home care support —
+              through honest guidance, careful matching and long-term
+              aftercare.
+            </p>
+          </div>
+          <div class="md:col-span-3">
+            <div
+              class="text-xs uppercase tracking-[.18em] mb-4"
+              style="color: rgba(252, 251, 248, 0.4)"
+            >
+              Navigate
+            </div>
+            <ul class="space-y-2 text-sm">
+              <li>
+                <a
+                  href="index.html#about"
+                  class="hover:text-white transition-colors"
+                  >About</a
+                >
+              </li>
+              <li>
+                <a
+                  href="index.html#services"
+                  class="hover:text-white transition-colors"
+                  >Services</a
+                >
+              </li>
+              <li>
+                <a
+                  href="index.html#process"
+                  class="hover:text-white transition-colors"
+                  >Our Process</a
+                >
+              </li>
+              <li>
+                <a
+                  href="index.html#faq"
+                  class="hover:text-white transition-colors"
+                  >FAQ</a
+                >
+              </li>
+              <li>
+                <a href="blog.html" class="hover:text-white transition-colors"
+                  >Blog</a
+                >
+              </li>
+              <li>
+                <a href="privacy-policy.html" class="hover:text-white transition-colors"
+                  >Privacy Policy</a
+                >
+              </li>
+              <li>
+                <a href="terms-and-conditions.html" class="hover:text-white transition-colors"
+                  >Terms &amp; Conditions</a
+                >
+              </li>
+            </ul>
+          </div>
+          <div class="md:col-span-4">
+            <div
+              class="text-xs uppercase tracking-[.18em] mb-4"
+              style="color: rgba(252, 251, 248, 0.4)"
+            >
+              Contact
+            </div>
+            <ul class="space-y-2 text-sm">
+              <li>
+                WhatsApp ·
+                <a
+                  href="https://wa.me/6588071780"
+                  data-brand-phone-label
+                  class="hover:text-white transition-colors"
+                ></a>
+              </li>
+              <li data-brand-contact-item hidden>
+                Email ·
+                <a
+                  href="mailto:"
+                  data-brand-email-label
+                  class="hover:text-white transition-colors"
+                ></a>
+              </li>
+              <li data-brand-contact-item hidden>
+                Address · <span data-brand-address-text></span>
+              </li>
+              <li>Mon–Sat · 9am–7pm</li>
+              <li class="pt-3 text-xs" style="color: rgba(252, 251, 248, 0.4)">
+                SureHands Agency Pte. Ltd. · EA Licence No. 26C3573<br />
+                MOM-licensed employment agency, Singapore
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div
+          class="mt-10 pt-6 flex flex-col md:flex-row justify-between gap-3 text-xs"
+          style="
+            border-top: 1px solid rgba(252, 251, 248, 0.08);
+            color: rgba(252, 251, 248, 0.4);
+          "
+        >
+          <span
+            >© <span id="yr"></span> SureHands Agency Pte. Ltd. All rights
+            reserved.</span
+          >
+          <div>
+            <a
+              href="privacy-policy.html"
+              class="hover:text-white transition-colors"
+              >Privacy Policy</a
+            >
+            <span class="mx-2">·</span>
+            <a
+              href="terms-and-conditions.html"
+              class="hover:text-white transition-colors"
+              >Terms &amp; Conditions</a
+            >
+          </div>
+          <span>Sincere service · Caring Hands, Trusted Care</span>
+          <span
+            >Website Designed &amp; Developed by
+            <a
+              href="https://saurabhinfosys.com/"
+              target="_blank"
+              rel="noopener"
+              style="
+                color: rgba(252, 251, 248, 0.6);
+                text-decoration: underline;
+                text-underline-offset: 2px;
+              "
+              title="Web Design & Development Company – Saurabh Infosys"
+              >Saurabh Infosys</a
+            ></span
+          >
+        </div>
+      </div>
+    <p style="font-size:0.8rem; padding:1rem; text-align:center">We use enquiry details to respond to your request. Read our <a href="/privacy-policy.html" style="text-decoration:underline">Privacy Policy</a>.</p>
+    </footer>
+
+    <!-- ===== STICKY WHATSAPP ===== -->
+    <a
+      href="https://wa.me/6588071780?text=Hi%20SureHands%2C%20I%27d%20like%20to%20book%20a%20family%20consultation."
+      aria-label="Chat with SureHands on WhatsApp"
+      class="fixed bottom-6 right-6 z-50"
+    >
+      <span class="absolute inset-0 rounded-full wa-pulse"></span>
+      <span
+        class="relative flex h-12 w-12 items-center justify-center rounded-full p-0 text-white shadow-2xl transition-transform hover:scale-[1.04] sm:h-auto sm:w-auto sm:gap-3 sm:py-3.5 sm:pl-4 sm:pr-5"
+        style="background: #25d366"
+      >
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+          <path
+            d="M19.05 4.91A10 10 0 0 0 4.9 19.06L4 23l4.07-1.06A10 10 0 1 0 19.05 4.91Zm-7.05 16a8 8 0 0 1-4.07-1.12l-.29-.17-2.4.63.64-2.34-.19-.3A8 8 0 1 1 12 20.91Zm4.4-5.96c-.24-.12-1.43-.71-1.65-.79-.22-.08-.38-.12-.55.12-.16.24-.63.79-.77.95-.14.16-.28.18-.52.06-.24-.12-1.02-.38-1.94-1.2-.72-.64-1.2-1.43-1.34-1.67-.14-.24-.02-.36.1-.48.1-.1.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.55-1.32-.75-1.81-.2-.48-.4-.41-.55-.42h-.47c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2 0 1.18.86 2.32.98 2.48.12.16 1.7 2.6 4.13 3.64.58.25 1.03.4 1.38.51.58.18 1.11.16 1.53.1.47-.07 1.43-.58 1.63-1.14.2-.56.2-1.04.14-1.14-.06-.1-.22-.16-.46-.28Z"
+          />
+        </svg>
+        <span class="hidden sm:inline text-sm font-semibold"
+          >Chat with SureHands</span
+        >
+      </span>
+    </a>
+
+    <script>
+      document.getElementById("yr").textContent = new Date().getFullYear();
+      const nav = document.getElementById("nav");
+      window.addEventListener(
+        "scroll",
+        () => {
+          window.scrollY > 12
+            ? nav.classList.add("scrolled")
+            : nav.classList.remove("scrolled");
+        },
+        { passive: true },
+      );
+
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              e.target.classList.add("in");
+              io.unobserve(e.target);
+            }
+          });
+        },
+        { threshold: 0.08, rootMargin: "0px 0px -40px 0px" },
+      );
+      document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+    </script>
+    <script src="js/brand-contact.js" data-brand-slug="sureHands"></script>
+    <script src="js/blogs.js"></script>
+    <script>
+      if (typeof initBlogDetails === "function") initBlogDetails();
+    </script>
+    <script src="js/back-to-top.js"></script>
+  </body>
+</html>
