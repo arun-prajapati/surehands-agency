@@ -4,6 +4,19 @@
 
   const SITE_URL = "https://surehandagency.com";
   let cachedBlogs = null;
+  // Slugs that already have a generated page under /blogs/ (written by scripts/generate-blog-pages.mjs).
+  // A post published after the last run still opens via blog-details.html until the script runs again.
+  let staticSlugs = new Set();
+  const staticSlugsReady = fetch("/blogs/index.json", { cache: "no-cache" })
+    .then((res) => (res.ok ? res.json() : []))
+    .then((slugs) => {
+      staticSlugs = new Set(Array.isArray(slugs) ? slugs : []);
+    })
+    .catch(() => {});
+  const postHref = (slug) =>
+    staticSlugs.has(slug)
+      ? `/blogs/${encodeURIComponent(slug)}.html`
+      : `/blog-details.html?slug=${encodeURIComponent(slug)}`;
 
   // Text from the API is escaped before it goes into HTML.
   function esc(value) {
@@ -81,6 +94,7 @@
   }
 
   async function fetchBlogs() {
+    await staticSlugsReady;
     if (cachedBlogs) return cachedBlogs;
     try {
       const res = await fetch(API_URL);
@@ -136,7 +150,7 @@
     const title = esc(plainText(blog.title));
 
     card.innerHTML = `
-      <a href="/blogs/${encodeURIComponent(blog.slug)}.html" class="blog-card__image-wrap">
+      <a href="${postHref(blog.slug)}" class="blog-card__image-wrap">
         ${
           coverUrl
             ? `<img src="${esc(coverUrl)}" alt="${title}" class="blog-card__image" loading="lazy" onerror="this.parentElement.style.display='none'">`
@@ -153,7 +167,7 @@
         <p class="blog-card__desc">${esc(plainText(blog.description))}</p>
         <div class="blog-card__footer">
           <span class="blog-card__author">${author}</span>
-          <a href="/blogs/${encodeURIComponent(blog.slug)}.html" class="blog-card__readmore">
+          <a href="${postHref(blog.slug)}" class="blog-card__readmore">
             Read More
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </a>
@@ -193,9 +207,13 @@
 
     if (published.length === 0) {
       empty.classList.remove("hidden");
+      // Text kept out of the HTML so search engines never read "No articles yet" on a page with posts.
+      empty.querySelector("[data-empty-title]")?.replaceChildren("No articles yet");
       return;
     }
 
+    // The plain list of post links in the HTML (scripts/generate-blog-pages.mjs) gives way to the cards.
+    grid.querySelectorAll(".blog-static-list").forEach((el) => el.remove());
     const latest = published.slice(0, 3);
     latest.forEach((blog) => {
       grid.appendChild(createBlogCard(blog));
@@ -217,9 +235,12 @@
 
     if (published.length === 0) {
       empty.classList.remove("hidden");
+      // Text kept out of the HTML so search engines never read "No articles yet" on a page with posts.
+      empty.querySelector("[data-empty-title]")?.replaceChildren("No articles yet");
       return;
     }
 
+    grid.querySelectorAll(".blog-static-list").forEach((el) => el.remove());
     published.forEach((blog) => {
       grid.appendChild(createBlogCard(blog));
     });
@@ -248,18 +269,9 @@
     const blog = blogs.find((b) => b.slug === slug);
 
     // Old ?slug= links: send visitors (and crawlers that run JS) to the real post page when it exists.
-    if (blog) {
-      const target = `/blogs/${encodeURIComponent(blog.slug)}.html`;
-      try {
-        const head = await fetch(target, { method: "HEAD" });
-        const isHtml = (head.headers.get("content-type") || "").includes("text/html");
-        if (head.ok && isHtml) {
-          window.location.replace(target);
-          return;
-        }
-      } catch (e) {
-        /* fall through and render in place */
-      }
+    if (blog && staticSlugs.has(blog.slug)) {
+      window.location.replace(postHref(blog.slug));
+      return;
     }
 
     if (skeleton) skeleton.style.display = "none";

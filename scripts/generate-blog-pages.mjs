@@ -11,7 +11,12 @@
  *
  * Output (all written by this script, safe to re-run):
  *   blogs/<slug>.html    one page per published post (stale ones are removed)
- *   sitemap.xml          the /blogs/ entries are replaced, every other entry is kept
+ *   blogs/index.json     the slugs that have a page (js/blogs.js reads it)
+ *   sitemap.xml          the /blogs/ entries are replaced, every other entry is kept;
+ *                        the homepage and /blog.html entries get <lastmod> = newest post
+ *   blog.html, index.html  a plain list of post links between <!-- POSTS:START --> and
+ *                        <!-- POSTS:END --> inside #blog-listing-grid / #blog-grid, so the
+ *                        links are in the HTML (js/blogs.js swaps it for the cards)
  *
  * Run it after a post is published or edited in the CMS, then commit blogs/ and sitemap.xml and deploy.
  *
@@ -33,6 +38,10 @@ const CONFIG = {
 // -------------------------------------------------------------------------------
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const MAX_TITLE = 60;
+const MAX_DESC = 155;
+const HOME_LIST_LIMIT = 3;
+const LIST_LIMIT = 50;
 const OUT_DIR = path.join(ROOT, "blogs");
 const TEMPLATE = path.join(ROOT, "blog-details.html");
 const SITEMAP = path.join(ROOT, "sitemap.xml");
@@ -82,6 +91,21 @@ function sanitize(html) {
   return out;
 }
 
+// Shorten at a word boundary so search results don't cut words in half.
+function clip(text, max) {
+  const s = String(text ?? "").replace(/\s+/g, " ").trim();
+  if (s.length <= max) return s;
+  const cut = s.slice(0, max - 1);
+  const space = cut.lastIndexOf(" ");
+  return `${(space > max / 2 ? cut.slice(0, space) : cut).replace(/[,:;.\-–]+$/, "")}…`;
+}
+
+// "Post title - Brand" when it fits in 60 characters, otherwise the post title alone.
+function seoTitle(title) {
+  const full = `${title} - ${CONFIG.BRAND}`;
+  return full.length <= MAX_TITLE ? full : clip(title, MAX_TITLE);
+}
+
 const isPublished = (b) => b.status === "published" || b.pivot?.status === "published";
 const publishedDate = (b) => b.published_at || b.pivot?.published_at || b.created_at;
 const coverOf = (b) => b.cover_photo_url || b.cover_photo || b.featured_image || "";
@@ -109,9 +133,9 @@ function setMeta(html, attr, key, value) {
 
 function render(template, blog) {
   const title = plainText(blog.title);
-  const summary = plainText(blog.excerpt || blog.description || blog.content).slice(0, 155);
+  const summary = clip(plainText(blog.excerpt || blog.description || blog.content), MAX_DESC);
   const url = `${CONFIG.SITE_URL}/blogs/${blog.slug}.html`;
-  const pageTitle = `${title} · ${CONFIG.BRAND}`;
+  const pageTitle = seoTitle(title);
   const cover = absUrl(coverOf(blog));
   const image = cover || CONFIG.DEFAULT_OG_IMAGE;
   const author = blog.author || CONFIG.BRAND;
@@ -132,22 +156,39 @@ function render(template, blog) {
   html = setMeta(html, "name", "twitter:description", summary);
   html = setMeta(html, "name", "twitter:image", image);
   html = html.replace(/\s*<meta\s+property="og:image:(width|height)"[^>]*>/gi, cover ? "" : "$&");
+  // Visitors on this page never need the "Article not found" message, and links point at / not index.html.
+  html = removeElementById(html, "blog-not-found");
+  html = html.replace(/href="index\.html#/g, 'href="/#').replace(/href="index\.html"/g, 'href="/"');
 
-  const schema = {
-    "@context": "https://schema.org",
+  const published = isoDate(publishedDate(blog));
+  const modified = isoDate(blog.updated_at || publishedDate(blog));
+  const posting = {
     "@type": "BlogPosting",
-    headline: title.slice(0, 110),
+    "@id": `${url}#article`,
+    headline: clip(title, 110),
     description: summary || undefined,
     image: [image],
-    datePublished: isoDate(publishedDate(blog)),
-    dateModified: isoDate(blog.updated_at || publishedDate(blog)),
+    datePublished: published,
+    dateModified: modified,
+    inLanguage: "en-SG",
     author: { "@type": "Organization", name: CONFIG.BRAND, url: `${CONFIG.SITE_URL}/` },
     publisher: { "@type": "Organization", name: CONFIG.BRAND, logo: { "@type": "ImageObject", url: CONFIG.LOGO_URL } },
     mainEntityOfPage: { "@type": "WebPage", "@id": url },
     url,
   };
+  const breadcrumbs = {
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: `${CONFIG.SITE_URL}/` },
+      { "@type": "ListItem", position: 2, name: "Blog", item: `${CONFIG.SITE_URL}/blog.html` },
+      { "@type": "ListItem", position: 3, name: title, item: url },
+    ],
+  };
+  const schema = { "@context": "https://schema.org", "@graph": [posting, breadcrumbs] };
   const head =
     `    <link rel="canonical" href="${esc(url)}" />\n` +
+    (published ? `    <meta property="article:published_time" content="${published}" />\n` : "") +
+    (modified ? `    <meta property="article:modified_time" content="${modified}" />\n` : "") +
     `    <style>#blog-detail-skeleton{display:none}</style>\n` +
     `    <script type="application/ld+json">${JSON.stringify(schema).replace(/</g, "\\u003c")}</script>\n`;
   html = html.replace(/\s*<link\s+rel="canonical"[^>]*>/i, "");
@@ -175,6 +216,67 @@ function render(template, blog) {
   return html;
 }
 
+// Remove one element (and everything inside it) by id, counting nested tags of the same name.
+function removeElementById(html, id) {
+  const open = new RegExp(`<([a-z][a-z0-9]*)\\b[^>]*\\bid="${id}"[^>]*>`, "i").exec(html);
+  if (!open) return html;
+  const tag = open[1].toLowerCase();
+  const re = new RegExp(`<(/?)${tag}\\b[^>]*>`, "gi");
+  re.lastIndex = open.index + open[0].length;
+  let depth = 1;
+  let m;
+  while ((m = re.exec(html))) {
+    depth += m[1] ? -1 : 1;
+    if (depth === 0) {
+      const lineStart = html.lastIndexOf("\n", open.index);
+      const start = /^\s*$/.test(html.slice(lineStart + 1, open.index)) ? lineStart : open.index;
+      return html.slice(0, start) + html.slice(m.index + m[0].length);
+    }
+  }
+  return html;
+}
+
+function renderPostList(posts, limit) {
+  const items = posts
+    .slice(0, limit)
+    .map((b) => {
+      const iso = isoDate(publishedDate(b));
+      const date = prettyDate(publishedDate(b));
+      return `<li><a href="/blogs/${b.slug}.html">${esc(plainText(b.title))}</a>${iso ? ` <time datetime="${iso}">${esc(date)}</time>` : ""}</li>`;
+    })
+    .join("\n");
+  return `<ul class="blog-static-list">\n${items}\n</ul>`;
+}
+
+// Put the list right inside the grid that js/blogs.js fills, between markers (added on the first run).
+function injectPostList(file, gridId, listHtml) {
+  const full = path.join(ROOT, file);
+  if (!fs.existsSync(full)) return;
+  let html = fs.readFileSync(full, "utf8");
+  const block = `<!-- POSTS:START -->\n${listHtml}\n<!-- POSTS:END -->`;
+  if (/<!-- POSTS:START -->[\s\S]*?<!-- POSTS:END -->/.test(html)) {
+    html = html.replace(/<!-- POSTS:START -->[\s\S]*?<!-- POSTS:END -->/, () => block);
+  } else {
+    const grid = new RegExp(`<div\\b[^>]*\\bid="${gridId}"[^>]*>`).exec(html);
+    if (!grid) {
+      console.warn(`${file}: no #${gridId}, post list not added`);
+      return;
+    }
+    const at = grid.index + grid[0].length;
+    html = `${html.slice(0, at)}\n${block}\n${html.slice(at)}`;
+  }
+  // A blog section that starts hidden would hide the links from search engines too.
+  html = html.replace(/(<section\b[^>]*\bid="blog"[^>]*?)\s+hidden(?=[\s>])/, "$1");
+  writeIfChanged(full, html);
+  console.log(`${file}: post list updated`);
+}
+
+function writeIfChanged(file, content) {
+  if (fs.existsSync(file) && fs.readFileSync(file, "utf8") === content) return;
+  fs.writeFileSync(`${file}.tmp`, content);
+  fs.renameSync(`${file}.tmp`, file);
+}
+
 function updateSitemap(posts) {
   let xml = fs.readFileSync(SITEMAP, "utf8");
   xml = xml.replace(/\s*<url>\s*<loc>[^<]*\/blogs\/[^<]*<\/loc>[\s\S]*?<\/url>/g, "");
@@ -185,6 +287,18 @@ function updateSitemap(posts) {
     })
     .join("\n");
   xml = xml.replace("</urlset>", () => `${entries}${entries ? "\n" : ""}</urlset>`);
+  // The homepage and the blog list change whenever a post does.
+  const newest = posts
+    .map((b) => isoDate(b.updated_at || publishedDate(b)) || "")
+    .sort()
+    .pop()
+    ?.slice(0, 10);
+  if (newest) {
+    for (const loc of [`${CONFIG.SITE_URL}/`, `${CONFIG.SITE_URL}/blog.html`]) {
+      const re = new RegExp(`<url>\\s*<loc>${loc.replace(/[.*+?^${}()|[\]\\/]/g, "\\$&")}</loc>[\\s\\S]*?</url>`);
+      xml = xml.replace(re, () => `<url>\n    <loc>${loc}</loc>\n    <lastmod>${newest}</lastmod>\n  </url>`);
+    }
+  }
   xml = xml.replace(/\n{3,}/g, "\n\n");
   const tmp = `${SITEMAP}.tmp`;
   fs.writeFileSync(tmp, xml);
@@ -233,5 +347,9 @@ for (const f of fs.readdirSync(OUT_DIR)) {
     console.log(`removed blogs/${f} (no longer published)`);
   }
 }
+// Which posts have a generated page: js/blogs.js links to /blogs/<slug>.html only for these.
+writeIfChanged(path.join(OUT_DIR, "index.json"), `${JSON.stringify([...keep].map((f) => f.replace(/\.html$/, "")))}\n`);
 updateSitemap(posts);
 console.log(`sitemap.xml updated with ${posts.length} post URL(s)`);
+injectPostList("blog.html", "blog-listing-grid", renderPostList(posts, LIST_LIMIT));
+injectPostList("index.html", "blog-grid", renderPostList(posts, HOME_LIST_LIMIT));

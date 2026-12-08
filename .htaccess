@@ -13,6 +13,15 @@
     RewriteRule ^blog/?$ /blog.html [R=301,L]
     # One URL per legal page: the folder copies 301 to the .html URL in the sitemap
     RewriteRule ^(privacy-policy|terms-and-conditions)/?(index\.html)?$ /$1.html [R=301,L]
+    # Old JavaScript post URLs -> the real post page (blog-details.html?slug=x -> /blogs/x.html)
+    # (only when that page has been generated; otherwise the old page still renders the post)
+    RewriteCond %{QUERY_STRING} (^|&)slug=([A-Za-z0-9_-]+)
+    RewriteCond %{DOCUMENT_ROOT}/blogs/%2.html -f
+    RewriteCond %{QUERY_STRING} (^|&)slug=([A-Za-z0-9_-]+)
+    RewriteRule ^blog-details\.html$ /blogs/%2.html? [R=301,L]
+    # Duplicate homepage URL -> clean homepage
+    RewriteCond %{THE_REQUEST} \s/index\.html[\s?] [NC]
+    RewriteRule ^index\.html$ / [R=301,L]
 </IfModule>
 
 <IfModule mod_headers.c>
