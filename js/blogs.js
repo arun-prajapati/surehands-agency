@@ -153,7 +153,7 @@
       <a href="${postHref(blog.slug)}" class="blog-card__image-wrap">
         ${
           coverUrl
-            ? `<img src="${esc(coverUrl)}" alt="${title}" class="blog-card__image" loading="lazy" onerror="this.parentElement.style.display='none'">`
+            ? `<img src="${esc(coverUrl)}" alt="${title}" class="blog-card__image" loading="lazy" data-fallback="hide-parent">`
             : ""
         }
       </a>

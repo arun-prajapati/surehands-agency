@@ -20,30 +20,7 @@
       href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500&family=Inter:wght@300;400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <script>
-      tailwind.config = {
-        theme: {
-          extend: {
-            colors: {
-              ink: "#1B2230",
-              slate: "#4D5668",
-              mist: "#8B95A8",
-              line: "#E4E8EF",
-              paper: "#FCFBF8",
-              cream: "#F5F1EA",
-              soft: "#DCE8F3",
-              deep: "#1D3461",
-              sky: "#7AA8D6",
-              warm: "#C9A66B",
-            },
-            fontFamily: {
-              display: ["Fraunces", "serif"],
-              sans: ["Inter", "system-ui", "sans-serif"],
-            },
-          },
-        },
-      };
-    </script>
+    <script src="/js/csp/tailwind-config.js?v=20261228c"></script>
 
     <style>
       html {
@@ -754,14 +731,7 @@
       async
       src="https://www.googletagmanager.com/gtag/js?id=G-L5RBHLRHN7"
     ></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag() {
-        dataLayer.push(arguments);
-      }
-      gtag("js", new Date());
-      gtag("config", "G-L5RBHLRHN7");
-    </script>
+    <script src="/js/csp/ga.js?v=20261228c"></script>
     <meta property="og:title" content="Licensed Domestic Helper Agency Singapore - SureHands" />
     <meta property="og:description" content="SureHands is a licensed helper agency in Singapore (EA licence 26C3573). Book a family consultation for honest guidance and careful matching." />
     <meta property="og:type" content="website" />
@@ -915,7 +885,8 @@
         ]
       }
     </script>
-</head>
+    <script src="/js/csp/img-fallback.js?v=20261228c"></script>
+  </head>
   <body>
     <!-- ===== NAV ===== -->
     <header
@@ -935,10 +906,7 @@
             src="images/logo.png"
             alt="SureHands Agency"
             class="h-16 w-auto"
-            onerror="
-              this.style.display = 'none';
-              this.nextElementSibling.style.display = 'flex';
-            "
+            data-fallback="next:flex"
           />
           <div class="hidden items-center gap-2">
             <svg
@@ -2295,10 +2263,7 @@
               src="images/logo-white-bg.jpeg"
               alt="SureHands Agency"
               class="h-20 w-auto mb-4 rounded"
-              onerror="
-                this.style.display = 'none';
-                this.nextElementSibling.style.display = 'block';
-              "
+              data-fallback="next:block"
             />
             <div
               style="display: none; font-family: &quot;Fraunces&quot;, serif"
@@ -2484,137 +2449,18 @@
       </span>
     </a>
 
-    <script>
-      document.getElementById("yr").textContent = new Date().getFullYear();
-
-      const nav = document.getElementById("nav");
-      window.addEventListener(
-        "scroll",
-        () => {
-          window.scrollY > 12
-            ? nav.classList.add("scrolled")
-            : nav.classList.remove("scrolled");
-        },
-        { passive: true },
-      );
-
-      const io = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((e) => {
-            if (e.isIntersecting) {
-              e.target.classList.add("in");
-              io.unobserve(e.target);
-            }
-          });
-        },
-        { threshold: 0.08, rootMargin: "0px 0px -40px 0px" },
-      );
-      document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
-    </script>
+    <script src="/js/csp/page-0bc1b1.js?v=20261228c"></script>
 
     <script src="js/reviews.js"></script>
-    <script>
-      if (typeof initReviewsSection === "function") initReviewsSection();
-    </script>
+    <script src="/js/csp/init-reviews.js?v=20261228c"></script>
 
     <script src="js/blogs.js"></script>
-    <script>
-      if (typeof initBlogSection === "function") initBlogSection();
-    </script>
+    <script src="/js/csp/init-blog-section.js?v=20261228c"></script>
 
     <script src="js/brand-contact.js" data-brand-slug="sureHands"></script>
     <script src="js/contact.js?v=20261226hp"></script>
     <script src="js/notice-board.js"></script>
-    <script>
-      // Hero background video autoplay with an iOS/Safari interaction fallback.
-      (() => {
-        const video = document.getElementById("heroBgVideo");
-        if (!video) return;
-
-        const interactionEvents = ["touchstart", "pointerdown", "click"];
-        let interactionListenersAttached = false;
-        let playAttempt = null;
-
-        video.muted = true;
-        video.defaultMuted = true;
-        video.playsInline = true;
-        video.setAttribute("playsinline", "");
-        video.setAttribute("webkit-playsinline", "");
-
-        const removeInteractionListeners = () => {
-          if (!interactionListenersAttached) return;
-
-          interactionEvents.forEach((eventName) => {
-            document.removeEventListener(eventName, handleInteraction, true);
-          });
-          interactionListenersAttached = false;
-        };
-
-        const addInteractionListeners = () => {
-          if (interactionListenersAttached) return;
-
-          interactionEvents.forEach((eventName) => {
-            document.addEventListener(eventName, handleInteraction, {
-              capture: true,
-              passive: true,
-            });
-          });
-          interactionListenersAttached = true;
-        };
-
-        const attemptPlayback = () => {
-          if (!video.paused) {
-            removeInteractionListeners();
-            return Promise.resolve(true);
-          }
-
-          if (playAttempt) return playAttempt;
-
-          video.muted = true;
-
-          try {
-            const result = video.play();
-            playAttempt = Promise.resolve(result)
-              .then(() => {
-                removeInteractionListeners();
-                return true;
-              })
-              .catch(() => {
-                addInteractionListeners();
-                return false;
-              })
-              .then((didPlay) => {
-                playAttempt = null;
-                return didPlay;
-              });
-          } catch (_error) {
-            addInteractionListeners();
-            return Promise.resolve(false);
-          }
-
-          return playAttempt;
-        };
-
-        function handleInteraction() {
-          void attemptPlayback();
-        }
-
-        video.addEventListener("playing", removeInteractionListeners);
-        void attemptPlayback();
-
-        document.addEventListener("visibilitychange", () => {
-          if (!document.hidden && video.paused) {
-            void attemptPlayback();
-          }
-        });
-
-        window.addEventListener("pageshow", () => {
-          if (video.paused) {
-            void attemptPlayback();
-          }
-        });
-      })();
-    </script>
+    <script src="/js/csp/hero-video.js?v=20261228c"></script>
     <script src="js/back-to-top.js"></script>
   </body>
 </html>

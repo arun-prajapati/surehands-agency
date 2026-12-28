@@ -21,30 +21,7 @@
       href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500&family=Inter:wght@300;400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <script>
-      tailwind.config = {
-        theme: {
-          extend: {
-            colors: {
-              ink: "#1B2230",
-              slate: "#4D5668",
-              mist: "#8B95A8",
-              line: "#E4E8EF",
-              paper: "#FCFBF8",
-              cream: "#F5F1EA",
-              soft: "#DCE8F3",
-              deep: "#1D3461",
-              sky: "#7AA8D6",
-              warm: "#C9A66B",
-            },
-            fontFamily: {
-              display: ["Fraunces", "serif"],
-              sans: ["Inter", "system-ui", "sans-serif"],
-            },
-          },
-        },
-      };
-    </script>
+    <script src="/js/csp/tailwind-config.js?v=20261228c"></script>
     <style>
       html {
         scroll-behavior: smooth;
@@ -156,6 +133,7 @@
     <meta name="twitter:title" content="Privacy Policy · SureHands Agency" />
     <meta name="twitter:description" content="Read the official Privacy Policy for SureHands Agency in Singapore." />
     <meta name="twitter:image" content="https://surehandagency.com/images/team.jpg" />
+      <script src="/js/csp/img-fallback.js?v=20261228c"></script>
   </head>
   <body class="min-h-screen flex flex-col justify-between">
     <!-- NAV -->
@@ -172,7 +150,7 @@
             src="../images/logo.png"
             alt="SureHands Agency"
             class="h-12 w-auto"
-            onerror="this.style.display='none';"
+            data-fallback="hide"
           />
         </a>
         <nav class="hidden md:flex items-center gap-7 text-sm text-slate">
@@ -272,63 +250,6 @@
     <p style="font-size:0.8rem; padding:1rem; text-align:center">We use enquiry details to respond to your request. Read our <a href="/privacy-policy.html" style="text-decoration:underline">Privacy Policy</a>.</p>
     </footer>
 
-    <script>
-      document.getElementById("yr").textContent = new Date().getFullYear();
-
-      (function () {
-        const URL = "https://lemeowapis.meowadvancedintelligence.com/api/admin/pages/slug/privacy-policy";
-        const loadingEl = document.getElementById("legalLoading");
-        const errorEl = document.getElementById("legalError");
-        const emptyEl = document.getElementById("legalEmpty");
-        const contentEl = document.getElementById("legalContent");
-        const titleEl = document.getElementById("legalTitle");
-        const metaEl = document.getElementById("legalMeta");
-        const retryBtn = document.getElementById("retryBtn");
-
-        async function fetchPolicy() {
-          loadingEl.style.display = "flex";
-          errorEl.style.display = "none";
-          emptyEl.style.display = "none";
-          contentEl.style.display = "none";
-
-          try {
-            const res = await fetch(URL, {
-              headers: { Accept: "application/json", "X-Platform": "web" }
-            });
-            if (!res.ok) throw new Error("HTTP " + res.status);
-            const json = await res.json();
-            const page = json?.data;
-            if (!page || !page.description || !page.description.trim()) {
-              loadingEl.style.display = "none";
-              emptyEl.style.display = "block";
-              return;
-            }
-            if (page.title) {
-              titleEl.textContent = page.title;
-              document.title = page.title + " · SureHands Agency";
-            }
-            if (page.updated_at) {
-              const d = new Date(page.updated_at);
-              if (!isNaN(d.getTime())) {
-                metaEl.textContent = "Last updated: " + d.toLocaleDateString("en-US", {
-                  year: "numeric", month: "long", day: "numeric"
-                });
-                metaEl.style.display = "block";
-              }
-            }
-            contentEl.innerHTML = page.description.trim();
-            loadingEl.style.display = "none";
-            contentEl.style.display = "block";
-          } catch (err) {
-            console.error("Failed to load policy:", err);
-            loadingEl.style.display = "none";
-            errorEl.style.display = "block";
-          }
-        }
-
-        if (retryBtn) retryBtn.addEventListener("click", fetchPolicy);
-        fetchPolicy();
-      })();
-    </script>
+    <script src="/js/csp/legal-privacy.js?v=20261228c"></script>
   </body>
 </html>

@@ -19,30 +19,7 @@
     />
 
     <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-      tailwind.config = {
-        theme: {
-          extend: {
-            colors: {
-              ink: "#1B2230",
-              slate: "#4D5668",
-              mist: "#8B95A8",
-              line: "#E4E8EF",
-              paper: "#FCFBF8",
-              cream: "#F5F1EA",
-              soft: "#DCE8F3",
-              deep: "#1D3461",
-              sky: "#7AA8D6",
-              warm: "#C9A66B",
-            },
-            fontFamily: {
-              display: ["Fraunces", "serif"],
-              sans: ["Inter", "system-ui", "sans-serif"],
-            },
-          },
-        },
-      };
-    </script>
+    <script src="/js/csp/tailwind-config.js?v=20261228c"></script>
 
     <link rel="stylesheet" href="styles/blocknote.css" />
 
@@ -327,14 +304,7 @@
       async
       src="https://www.googletagmanager.com/gtag/js?id=G-L5RBHLRHN7"
     ></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag() {
-        dataLayer.push(arguments);
-      }
-      gtag("js", new Date());
-      gtag("config", "G-L5RBHLRHN7");
-    </script>
+    <script src="/js/csp/ga.js?v=20261228c"></script>
     <meta property="og:title" content="How to choose a licensed helper agency - SureHands Agency" />
     <meta property="og:description" content="What to look for in a licensed helper agency in Singapore, including the EA licence, matching support and paperwork. SureHands, EA 26C3573." />
     <meta property="og:type" content="article" />
@@ -352,6 +322,7 @@
     <meta property="article:modified_time" content="2026-12-03T02:40:44.000Z" />
     <style>#blog-detail-skeleton{display:none}</style>
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://surehandagency.com/blogs/how-to-choose-a-licensed-helper-agency-1796024812.html#article","headline":"How to choose a licensed helper agency","description":"What to look for in a licensed helper agency in Singapore, including the EA licence, matching support and paperwork. SureHands, EA 26C3573.","image":["https://lemeowapis.meowadvancedintelligence.com/storage/images/blogs/covers/6b0d29ec1a428_1796024812.webp"],"datePublished":"2026-11-30T07:46:52.000Z","dateModified":"2026-12-03T02:40:44.000Z","inLanguage":"en-SG","author":{"@type":"Organization","name":"SureHands Agency","url":"https://surehandagency.com/"},"publisher":{"@type":"Organization","name":"SureHands Agency","logo":{"@type":"ImageObject","url":"https://surehandagency.com/images/icon-192.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://surehandagency.com/blogs/how-to-choose-a-licensed-helper-agency-1796024812.html"},"url":"https://surehandagency.com/blogs/how-to-choose-a-licensed-helper-agency-1796024812.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://surehandagency.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://surehandagency.com/blog.html"},{"@type":"ListItem","position":3,"name":"How to choose a licensed helper agency","item":"https://surehandagency.com/blogs/how-to-choose-a-licensed-helper-agency-1796024812.html"}]}]}</script>
+      <script src="/js/csp/img-fallback.js?v=20261228c"></script>
   </head>
   <body>
     <!-- ===== NAV ===== -->
@@ -370,10 +341,7 @@
             src="images/logo.png"
             alt="SureHands Agency"
             class="h-12 w-auto"
-            onerror="
-              this.style.display = 'none';
-              this.nextElementSibling.style.display = 'flex';
-            "
+            data-fallback="next:flex"
           />
           <div class="hidden items-center gap-2">
             <svg
@@ -548,10 +516,7 @@
               src="images/logo.png"
               alt="SureHands Agency"
               class="h-14 w-auto mb-4"
-              onerror="
-                this.style.display = 'none';
-                this.nextElementSibling.style.display = 'block';
-              "
+              data-fallback="next:block"
             />
             <div
               style="display: none; font-family: &quot;Fraunces&quot;, serif"
@@ -726,37 +691,10 @@
       </span>
     </a>
 
-    <script>
-      document.getElementById("yr").textContent = new Date().getFullYear();
-      const nav = document.getElementById("nav");
-      window.addEventListener(
-        "scroll",
-        () => {
-          window.scrollY > 12
-            ? nav.classList.add("scrolled")
-            : nav.classList.remove("scrolled");
-        },
-        { passive: true },
-      );
-
-      const io = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((e) => {
-            if (e.isIntersecting) {
-              e.target.classList.add("in");
-              io.unobserve(e.target);
-            }
-          });
-        },
-        { threshold: 0.08, rootMargin: "0px 0px -40px 0px" },
-      );
-      document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
-    </script>
+    <script src="/js/csp/page.js?v=20261228c"></script>
     <script src="js/brand-contact.js" data-brand-slug="sureHands"></script>
     <script src="js/blogs.js"></script>
-    <script>
-      if (typeof initBlogDetails === "function") initBlogDetails();
-    </script>
+    <script src="/js/csp/init-blog-details.js?v=20261228c"></script>
     <script src="js/back-to-top.js"></script>
   </body>
 </html>

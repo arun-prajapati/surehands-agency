@@ -57,7 +57,7 @@
       <figcaption class="mt-6 flex items-center gap-3">
         ${
           imageUrl
-            ? `<img src="${imageUrl}" alt="${name}" class="w-10 h-10 rounded-full object-cover" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'"><span class="w-10 h-10 rounded-full bg-soft text-deep grid place-items-center font-bold" style="display:none">${getInitial(name)}</span>`
+            ? `<img src="${imageUrl}" alt="${name}" class="w-10 h-10 rounded-full object-cover" data-fallback="next:grid"><span class="w-10 h-10 rounded-full bg-soft text-deep grid place-items-center font-bold" style="display:none">${getInitial(name)}</span>`
             : `<span class="w-10 h-10 rounded-full bg-soft text-deep grid place-items-center font-bold">${getInitial(name)}</span>`
         }
         <div>
