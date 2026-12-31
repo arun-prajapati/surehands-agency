@@ -49,15 +49,15 @@
     card.innerHTML = `
       <div class="text-warm tracking-wider">${renderStars(review.rating ?? 5)}</div>
       <blockquote
-        style="font-family: &quot;Fraunces&quot;, serif"
-        class="text-xl mt-5 leading-snug"
+       
+        class="text-xl mt-5 leading-snug s-067dcd5c"
       >
         "${description}"
       </blockquote>
       <figcaption class="mt-6 flex items-center gap-3">
         ${
           imageUrl
-            ? `<img src="${imageUrl}" alt="${name}" class="w-10 h-10 rounded-full object-cover" data-fallback="next:grid"><span class="w-10 h-10 rounded-full bg-soft text-deep grid place-items-center font-bold" style="display:none">${getInitial(name)}</span>`
+            ? `<img src="${imageUrl}" alt="${name}" class="w-10 h-10 rounded-full object-cover" data-fallback="next:grid"><span class="w-10 h-10 rounded-full bg-soft text-deep grid place-items-center font-bold s-6b99de8b">${getInitial(name)}</span>`
             : `<span class="w-10 h-10 rounded-full bg-soft text-deep grid place-items-center font-bold">${getInitial(name)}</span>`
         }
         <div>
@@ -93,8 +93,8 @@
     card.innerHTML = `
       <div class="text-warm tracking-wider">★ ★ ★ ★ ★</div>
       <blockquote
-        style="font-family: &quot;Fraunces&quot;, serif"
-        class="text-xl mt-5 leading-snug"
+       
+        class="text-xl mt-5 leading-snug s-067dcd5c"
       >
         "${text}"
       </blockquote>

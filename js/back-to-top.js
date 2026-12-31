@@ -44,7 +44,9 @@
       }
     }
   `;
-  document.head.appendChild(style);
+  const sheet = new CSSStyleSheet();
+  sheet.replaceSync(style.textContent);
+  document.adoptedStyleSheets = [...document.adoptedStyleSheets, sheet];
 
   const button = document.createElement("button");
   button.type = "button";
