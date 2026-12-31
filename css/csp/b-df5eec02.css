@@ -78,6 +78,7 @@
           transform 0.25s ease,
           background 0.25s ease,
           color 0.25s ease;
+        color: #fff;
       }
       .btn-enquiry:hover {
         transform: translateY(-2px);
